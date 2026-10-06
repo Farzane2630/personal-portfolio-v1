@@ -14,9 +14,11 @@
     },
     "about_me": {
       "desc": {
-        "p1": "I'm a full-stack software developer with professional experience building modern, scalable web applications and taking products from initial idea to production. I specialize in solving real-world challenges and crafting reliable, performant, and user-friendly systems using React, TypeScript, Node.js, and modern cloud technologies.",
-        "p2": "I'm the founder and full-stack engineer behind My Panel App — a live multi-tenant SaaS appointment-booking platform that I designed, built, and actively operate end-to-end. From database schema design and scalable API architecture to deployment, authentication, and cloud infrastructure, I own every layer of the product.",
-        "p3": "What excites me most is end-to-end product ownership. I love debugging production issues, making solid architectural decisions, mastering new technologies when challenges demand it, and shipping software that real businesses and people rely on every single day."
+        "p1": "I’m a Computer Engineering student and software engineer building real products alongside my degree. I prefer learning the theory while applying it to things that actually ship — because waiting to “finish learning” before building has never made much sense to me.",
+        "p2": "My background is in frontend and SaaS development, and I’m currently expanding toward full-stack engineering while studying Python, AI, and agentic tooling.",
+        "p3": "One area I’m becoming particularly interested in is AI-generated code and what it takes to make that code secure, reliable, maintainable, and production-ready. AI can dramatically accelerate software development, but shipping generated code responsibly requires engineers who understand what the code is doing, where it can fail, and how it interacts with real systems, APIs, databases, and security boundaries.",
+        "p4": "I’m currently looking for a remote frontend or full-stack engineering role, ideally with a team that values ownership, curiosity, and thoughtful engineering trade-offs over simply ticking boxes.",
+        "p5": "I’m comfortable working in startup and product-focused environments, and I enjoy building, debugging, learning, and sharing what I discover along the way."
       },
       "actions": {
         "view_saas": "View Live SaaS Product",

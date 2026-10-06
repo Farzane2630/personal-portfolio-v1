@@ -14,9 +14,11 @@
     },
     "about_me": {
       "desc": {
-        "p1": "Ich bin Full-Stack-Softwareentwicklerin mit professioneller Erfahrung in der Entwicklung moderner, skalierbarer Webanwendungen und der Begleitung von Produkten von der ersten Idee bis zur produktiven Bereitstellung. Ich löse reale Probleme und baue verlässliche, benutzerfreundliche Systeme mit React, TypeScript, Node.js und modernen Cloud-Technologien.",
-        "p2": "Ich bin Gründerin und Full-Stack-Entwicklerin von My Panel App – einer mandantenfähigen SaaS-Plattform zur Online-Terminbuchung, die ich von Grund auf entworfen, entwickelt habe und eigenständig betreibe. Vom Datenbankschema und der API-Architektur bis hin zu Deployment, Authentifizierung und Cloud-Infrastruktur verantworte ich jede Schicht des Produkts.",
-        "p3": "Was mich am meisten begeistert, ist ganzheitliche Produktverantwortung: das Lösen kniffliger Produktionsprobleme, fundierte Architekturentscheidungen, das gezielte Erlernen neuer Technologien und die Bereitstellung von Software, die echten Unternehmen Tag für Tag hilft."
+        "p1": "Ich bin Informatik-Studentin und Softwareentwicklerin und baue parallel zu meinem Studium echte Produkte. Ich lerne Theorie am liebsten, indem ich sie direkt auf Dinge anwende, die auch tatsächlich in den Einsatz kommen – denn darauf zu warten, erst „fertig zu lernen“, bevor man etwas baut, hat für mich noch nie viel Sinn ergeben.",
+        "p2": "Mein Hintergrund liegt in der Frontend- und SaaS-Entwicklung, und ich erweitere mein Profil derzeit in Richtung Full-Stack-Engineering, während ich mich intensiv mit Python, KI und agentenbasierten Werkzeugen (Agentic Tooling) beschäftige.",
+        "p3": "Ein Bereich, der mich besonders fasziniert, ist KI-generierter Code und was nötig ist, um diesen sicher, zuverlässig, wartbar und produktionsreif zu machen. KI kann die Softwareentwicklung drastisch beschleunigen, doch das verantwortungsvolle Ausliefern von generiertem Code erfordert Ingenieurinnen, die genau verstehen, was der Code tut, wo er scheitern kann und wie er mit realen Systemen, APIs, Datenbanken und Sicherheitsgrenzen interagiert.",
+        "p4": "Aktuell suche ich nach einer Remote-Stelle im Bereich Frontend- oder Full-Stack-Engineering – idealerweise in einem Team, das Eigenverantwortung, Neugier und durchdachte technische Abwägungen höher schätzt als das bloße Abarbeiten von Checklisten.",
+        "p5": "Ich fühle mich in Startup- und produktorientierten Umgebungen sehr wohl und habe Freude daran, Dinge zu entwickeln, Fehler aufzuspüren, kontinuierlich zu lernen und meine Erkenntnisse auf dem Weg zu teilen."
       },
       "actions": {
         "view_saas": "Live SaaS-Produkt ansehen",

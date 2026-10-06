@@ -25,6 +25,12 @@ function Index() {
         <p>
           {t("pages.about_me.desc.p3")}
         </p>
+        <p>
+          {t("pages.about_me.desc.p4")}
+        </p>
+        <p>
+          {t("pages.about_me.desc.p5")}
+        </p>
       </section>
 
       <section className="hero-actions" aria-label="Portfolio actions">
