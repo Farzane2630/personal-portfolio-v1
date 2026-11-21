@@ -1,4 +1,4 @@
-import { TbLanguage, TbRocket, TbMailForward } from "react-icons/tb"
+import { TbLanguage, TbRocket, TbMailForward, TbCode } from "react-icons/tb"
 import { Suspense } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
@@ -61,6 +61,39 @@ function Index() {
         <div className="proof-point-card">
           <strong className="proof-title">{t("pages.about_me.highlights.multilingual.label")}</strong>
           <span className="proof-subtitle">{t("pages.about_me.highlights.multilingual.value")}</span>
+        </div>
+      </section>
+
+      <section className="currently-working" aria-label={t("pages.about_me.currently_working.title")}>
+        <div className="title-wrapper">
+          <div className="icon-box">
+            <TbCode />
+          </div>
+          <h3 className="h3">
+            {t("pages.about_me.currently_working.title")}
+          </h3>
+        </div>
+
+        <div className="content-card currently-working-card">
+          <div className="currently-working-header">
+            <div>
+              <span className="currently-working-role">
+                {t("pages.about_me.currently_working.role_label")}: {t("pages.about_me.currently_working.role")}
+              </span>
+              <h4 className="h4 currently-working-project">
+                {t("pages.about_me.currently_working.project")}
+              </h4>
+            </div>
+
+            <div className="status-pill currently-working-status">
+              <span className="status-dot"></span>
+              <span className="status-text">{t("pages.about_me.currently_working.status")}</span>
+            </div>
+          </div>
+
+          <p className="currently-working-desc">
+            {t("pages.about_me.currently_working.description")}
+          </p>
         </div>
       </section>
 

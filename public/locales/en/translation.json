@@ -38,6 +38,16 @@
           "value": "Multilingual Product Experience"
         }
       },
+      "currently_working": {
+        "title": "Currently Working On",
+        "role_label": "Role",
+        "role": "Solo Full-Stack Developer (Client Project)",
+        "project_label": "Project",
+        "project": "StockPro — Inventory & Warehouse Management System",
+        "status_label": "Status",
+        "status": "In progress — Milestone M1 complete (database foundation & CI); next: products schema",
+        "description": "Building a backend-first inventory and warehouse management system for a distribution business to track stock across warehouses, manage supplier and customer orders, and catch low-stock risks early."
+      },
       "langs": {
         "title": "Languages",
         "lang1": "English",
@@ -76,6 +86,17 @@
             "5": "Deployed and maintained the production cloud stack across Vercel, Render, Cloudflare, MongoDB Atlas, and Supabase Storage.",
             "6": "Integrated transactional SMS alerts, OTP telephone verification, and automated appointment reminders."
           }
+        },
+        "job_3": {
+          "position": "Freelance Full-Stack Developer",
+          "date": "November 20, 2026 – Present",
+          "details": "StockPro (Client Project — Distribution Business) | Freelance | Remote",
+          "desc": "Designing and building StockPro, a backend-first inventory and warehouse management system ordered by a distribution business to track multi-warehouse stock, manage supplier and customer orders, and prevent stockouts.",
+          "res": {
+            "1": "Initialized a Python, FastAPI, and SQLAlchemy backend foundation with environment-driven DATABASE_URL configuration.",
+            "2": "Configured PostgreSQL 16 via Docker Compose (mapped to host port 5433 and pulled via the AWS ECR Public mirror) and implemented a /ready endpoint verifying live database connectivity.",
+            "3": "Set up versioned schema migrations with Alembic from day one and a GitHub Actions CI pipeline running tests against a PostgreSQL service container."
+          }
         }
       },
       "educ": {
@@ -112,8 +133,19 @@
       "labels": {
         "details_title": "Project Details:",
         "features_title": "Key Features:",
+        "built_features_title": "Built Features (So Far):",
+        "planned_features_title": "Planned Features (Not Built Yet):",
         "tech_title": "Tech Stack:",
-        "visit_project": "Visit Live Project"
+        "visit_project": "Visit Live Project",
+        "view_details": "View Project Details",
+        "close_details": "Close",
+        "not_deployed": "In Progress · Not Deployed Yet",
+        "client_type_label": "Client Type",
+        "overview_label": "Overview",
+        "role_label": "My Role",
+        "decisions_label": "Architecture & Technical Decisions",
+        "challenges_label": "Challenges & Solutions",
+        "status_label": "Current Status"
       },
       "caseStudy": {
         "eyebrow": "Featured Case Study",
@@ -137,6 +169,65 @@
       },
       "selectedProjects": "Selected Projects",
       "projects": {
+        "stockpro": {
+          "title": "StockPro — Inventory & Warehouse Management System",
+          "link": "",
+          "image": "/assets/aistudio/Screenshot_from_2026-11-21_19-18-01_7db020ea.png",
+          "alt": "Mock-up of the StockPro inventory and warehouse management dashboard",
+          "isMockup": true,
+          "imageCaption": "Mock-up of the final StockPro interface.",
+          "description": "A backend-first inventory and warehouse management system for a distribution business, currently at Milestone M1 with the PostgreSQL database foundation, health checks, and CI in place.",
+          "clientType": "Freelance client project, ordered by a distribution business.",
+          "overview": "Distribution businesses need to track stock accurately across multiple warehouses, manage purchase and sales orders with suppliers, and catch low-stock situations before they cause stockouts. I am building StockPro as a backend-first inventory system to handle those workflows with a clear relational data model and an operational dashboard for key inventory metrics.",
+          "role": "Solo developer — I design, build, test, secure, and maintain the entire project myself. Deployment has not started yet.",
+          "features": [
+            "PostgreSQL 16 database environment containerized with Docker Compose (built)",
+            "FastAPI service foundation with a /ready endpoint reporting live database connectivity (built)",
+            "Alembic versioned schema migration setup verified with an initial baseline migration (built)",
+            "GitHub Actions CI pipeline running against a PostgreSQL service container (built)"
+          ],
+          "plannedFeatures": [
+            "Product catalog management (next milestone)",
+            "Multi-warehouse inventory tracking and low-stock alerts",
+            "Purchase orders, sales orders, and supplier records",
+            "React dashboard with KPIs for total products, inventory value, low stock, and pending orders"
+          ],
+          "decisions": [
+            {
+              "title": "Backend first, frontend later",
+              "detail": "I am building and testing the data model and FastAPI endpoints before starting the React UI so stock calculations, order workflows, and API contracts are solid before the frontend is wired up."
+            },
+            {
+              "title": "Migrations from day one",
+              "detail": "I configured Alembic with an empty initial baseline migration so every schema change goes through versioned migrations. The next step is generating the first real table (products) with autogenerate."
+            },
+            {
+              "title": "Config from environment variables",
+              "detail": "Connection settings load from DATABASE_URL rather than hardcoded values, so the exact same code and migrations run locally and inside GitHub Actions CI."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Blocked container registries",
+              "detail": "Docker Hub and Google's registry were blocked on the network, so I configured Docker Compose to pull the official postgres:16 image from the AWS ECR Public mirror."
+            },
+            {
+              "title": "Local port conflict",
+              "detail": "A local PostgreSQL instance was already bound to port 5432, so I mapped the container to host port 5433 (5433:5432) for conflict-free local development."
+            }
+          ],
+          "status": "Milestone M1 (database foundation and connectivity) is complete with CI passing on main. There are no live users, hosting, or production metrics yet; the next step is creating the products table.",
+          "tech": [
+            "Python",
+            "FastAPI",
+            "SQLAlchemy",
+            "Alembic",
+            "PostgreSQL 16",
+            "Docker Compose",
+            "GitHub Actions",
+            "React (Planned)"
+          ]
+        },
         "saas": {
           "title": "My Panel App — Multi-Tenant SaaS Booking Platform",
           "link": "https://mypanelapp.ir",

@@ -6,6 +6,9 @@ import { useTranslation } from 'react-i18next'
 export default function Resume() {
   const { t } = useTranslation()
 
+  const job3Res = t('pages.resume.ex.job_3.res', { returnObjects: true })
+  const job3ResList = (job3Res && typeof job3Res === 'object') ? Object.values(job3Res) : []
+
   const job2Res = t('pages.resume.ex.job_2.res', { returnObjects: true })
   const job2ResList = (job2Res && typeof job2Res === 'object') ? Object.values(job2Res) : []
 
@@ -19,15 +22,15 @@ export default function Resume() {
     },
     {
       title: "Backend & Database",
-      skills: ["Node.js", "Express.js", "MongoDB", "MySQL", "RESTful APIs", "Authentication (HttpOnly)", "Data Modeling"]
+      skills: ["Python", "FastAPI", "SQLAlchemy", "Alembic", "PostgreSQL", "Node.js", "Express.js", "MongoDB", "MySQL", "RESTful APIs", "Authentication (HttpOnly)", "Data Modeling"]
     },
     {
       title: "Cloud & Infrastructure",
-      skills: ["Cloudflare", "Vercel", "Render", "Supabase Storage", "MongoDB Atlas", "Docker", "Git", "GitHub / GitLab CI/CD"]
+      skills: ["Docker", "Docker Compose", "GitHub Actions", "Cloudflare", "Vercel", "Render", "Supabase Storage", "MongoDB Atlas", "Git", "GitHub / GitLab CI/CD"]
     },
     {
       title: "Testing & Architecture",
-      skills: ["Multi-Tenant SaaS Architecture", "Jest", "React Testing Library", "TDD Principles", "I18n / Localization (RTL & LTR)"]
+      skills: ["Multi-Tenant SaaS Architecture", "Database Migrations", "Environment-Driven Config", "Jest", "React Testing Library", "TDD Principles", "I18n / Localization (RTL & LTR)"]
     }
   ]
 
@@ -52,6 +55,36 @@ export default function Resume() {
         </div>
 
         <ol className="timeline-list">
+          {/* Job 3: Freelance Full-Stack Developer (StockPro) */}
+          <li className="timeline-item">
+            <h4 className="h4 timeline-item-title">
+              {t('pages.resume.ex.job_3.position')}
+            </h4>
+
+            <div className="timeline-meta">
+              <span className="timeline-date">{t('pages.resume.ex.job_3.date')}</span>
+              <span className="timeline-separator">·</span>
+              <span className="timeline-details">{t('pages.resume.ex.job_3.details')}</span>
+            </div>
+
+            <p className="timeline-text">
+              {t('pages.resume.ex.job_3.desc')}
+            </p>
+
+            {job3ResList.length > 0 && (
+              <div className="timeline-responsibilities">
+                <h5 className="timeline-sub-title">
+                  {t('pages.resume.ex.sub_title')}
+                </h5>
+                <ul className="timeline-bullet-list">
+                  {job3ResList.map((res, index) => (
+                    <li key={index}>{res.replace(/^-\s*/, '')}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+
           {/* Job 2: Founder & Full-Stack Engineer */}
           <li className="timeline-item">
             <h4 className="h4 timeline-item-title">

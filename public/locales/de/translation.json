@@ -38,6 +38,16 @@
           "value": "Mehrsprachige Produkterfahrung"
         }
       },
+      "currently_working": {
+        "title": "Aktuelles Projekt",
+        "role_label": "Rolle",
+        "role": "Solo Full-Stack-Entwicklerin (Kundenprojekt)",
+        "project_label": "Projekt",
+        "project": "StockPro — Bestands- & Lagerverwaltungssystem",
+        "status_label": "Status",
+        "status": "In Arbeit — Meilenstein M1 abgeschlossen (Datenbankbasis & CI); als Nächstes: Produkttabelle",
+        "description": "Ich entwickle ein Backend-first-Bestands- und Lagerverwaltungssystem für ein Vertriebsunternehmen zur Verfolgung von Lagerbeständen, Lieferanten- und Kundenbestellungen sowie zur Früherkennung von Engpässen."
+      },
       "langs": {
         "title": "Sprachen",
         "lang1": "Englisch",
@@ -76,6 +86,17 @@
             "5": "Deployment und Betrieb der Infrastruktur über Vercel, Render, Cloudflare, MongoDB Atlas und Supabase Storage.",
             "6": "Integration von SMS-Benachrichtigungen, OTP-Verifizierung und automatisierten Terminerinnerungen."
           }
+        },
+        "job_3": {
+          "position": "Freiberufliche Full-Stack-Entwicklerin",
+          "date": "20. November 2026 – Heute",
+          "details": "StockPro (Kundenprojekt — Vertriebsunternehmen) | Freelance | Remote",
+          "desc": "Konzeption und Entwicklung von StockPro, einem Backend-first-Bestands- und Lagerverwaltungssystem für ein Vertriebsunternehmen zur Verfolgung von Lagerbeständen über mehrere Standorte, Lieferantenaufträgen und Engpassrisiken.",
+          "res": {
+            "1": "Aufbau der Backend-Basis mit Python, FastAPI und SQLAlchemy inklusive umgebungsbasierter Konfiguration über DATABASE_URL.",
+            "2": "Einrichtung von PostgreSQL 16 über Docker Compose (Host-Port 5433, Image via AWS ECR Public Mirror) sowie Implementierung eines /ready-Health-Endpunkts zur Prüfung der Datenbankverbindung.",
+            "3": "Einrichtung versionierter Schema-Migrationen mit Alembic ab Tag eins und einer GitHub-Actions-CI-Pipeline mit PostgreSQL-Service-Container."
+          }
         }
       },
       "educ": {
@@ -112,8 +133,19 @@
       "labels": {
         "details_title": "Projektdetails:",
         "features_title": "Hauptfunktionen:",
+        "built_features_title": "Bereits umgesetzte Funktionen:",
+        "planned_features_title": "Geplante Funktionen (noch nicht umgesetzt):",
         "tech_title": "Technologien:",
-        "visit_project": "Live-Projekt ansehen"
+        "visit_project": "Live-Projekt ansehen",
+        "view_details": "Projektdetails ansehen",
+        "close_details": "Schließen",
+        "not_deployed": "In Entwicklung · Noch nicht bereitgestellt",
+        "client_type_label": "Kundentyp",
+        "overview_label": "Überblick",
+        "role_label": "Meine Rolle",
+        "decisions_label": "Architektur & technische Entscheidungen",
+        "challenges_label": "Herausforderungen & Lösungen",
+        "status_label": "Aktueller Status"
       },
       "selectedProjects": "Ausgewählte Projekte",
       "caseStudy": {
@@ -137,6 +169,65 @@
         "cta": "My Panel App öffnen"
       },
       "projects": {
+        "stockpro": {
+          "title": "StockPro — Bestands- & Lagerverwaltungssystem",
+          "link": "",
+          "image": "/assets/aistudio/Screenshot_from_2026-11-21_19-18-01_7db020ea.png",
+          "alt": "Mock-up der StockPro-Oberfläche für Bestands- und Lagerverwaltung",
+          "isMockup": true,
+          "imageCaption": "Mock-up der finalen StockPro-Oberfläche.",
+          "description": "Ein Backend-first-Bestands- und Lagerverwaltungssystem für ein Vertriebsunternehmen, aktuell bei Meilenstein M1 mit PostgreSQL-Datenbankbasis, Health-Check und CI.",
+          "clientType": "Freiberufliches Kundenprojekt für ein Vertriebsunternehmen.",
+          "overview": "Vertriebsunternehmen müssen Lagerbestände über mehrere Standorte hinweg präzise verfolgen, Einkaufs- und Verkaufsaufträge mit Lieferanten verwalten und niedrige Bestände rechtzeitig erkennen, bevor Lieferengpässe entstehen. Ich entwickle StockPro als Backend-first-System mit einem klaren relationalen Datenmodell und einem Dashboard für zentrale Kennzahlen.",
+          "role": "Solo-Entwicklerin — Ich konzipiere, entwickle, teste, sichere und warte das gesamte Projekt eigenständig. Ein Deployment ist noch nicht erfolgt.",
+          "features": [
+            "Containerisierte PostgreSQL-16-Datenbankumgebung mit Docker Compose (umgesetzt)",
+            "FastAPI-Service-Basis mit /ready-Endpunkt zur Prüfung der Datenbankverbindung (umgesetzt)",
+            "Versionierte Schema-Migrationen mit Alembic inkl. initialer Basis-Migration (umgesetzt)",
+            "GitHub-Actions-CI-Pipeline mit PostgreSQL-Service-Container (umgesetzt)"
+          ],
+          "plannedFeatures": [
+            "Produktkatalog-Verwaltung (nächster Meilenstein)",
+            "Lagerbestandsverwaltung nach Standort und Warnungen bei niedrigem Bestand",
+            "Einkaufs- und Verkaufsaufträge sowie Lieferantenverwaltung",
+            "React-Dashboard mit KPIs für Produkte, Bestandswert, niedrige Bestände und offene Bestellungen"
+          ],
+          "decisions": [
+            {
+              "title": "Backend zuerst, Frontend später",
+              "detail": "Ich baue und teste zuerst das relationale Datenmodell und die FastAPI-Endpunkte, bevor das React-Frontend entsteht, damit Bestandslogik und API-Verträge von Anfang an stabil sind."
+            },
+            {
+              "title": "Migrationen ab Tag eins",
+              "detail": "Alembic wurde direkt mit einer leeren Basis-Migration eingerichtet, sodass jede Schema-Änderung versioniert abläuft. Als Nächstes folgt die erste Produkttabelle per Autogenerate."
+            },
+            {
+              "title": "Konfiguration über Umgebungsvariablen",
+              "detail": "Verbindungsdaten werden über DATABASE_URL statt fest codierter Werte geladen, sodass derselbe Code lokal und in der GitHub-Actions-CI läuft."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Blockierte Container-Registries",
+              "detail": "Da Docker Hub und die Google Registry im Netzwerk blockiert waren, habe ich das offizielle postgres:16-Image über den öffentlichen AWS-ECR-Mirror eingebunden."
+            },
+            {
+              "title": "Lokaler Port-Konflikt",
+              "detail": "Port 5432 war bereits durch eine lokale PostgreSQL-Instanz belegt, weshalb der Docker-Container auf den Host-Port 5433 (5433:5432) gemappt wurde."
+            }
+          ],
+          "status": "Meilenstein M1 (Datenbankbasis und Konnektivität) ist abgeschlossen und die CI auf main läuft fehlerfrei. Es gibt noch kein Hosting, keine Live-Nutzer und keine Kennzahlen; als Nächstes entsteht die Produkttabelle.",
+          "tech": [
+            "Python",
+            "FastAPI",
+            "SQLAlchemy",
+            "Alembic",
+            "PostgreSQL 16",
+            "Docker Compose",
+            "GitHub Actions",
+            "React (Geplant)"
+          ]
+        },
         "saas": {
           "title": "My Panel App — Multi-Tenant SaaS Terminbuchungsplattform",
           "link": "https://mypanelapp.ir",
