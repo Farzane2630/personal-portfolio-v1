@@ -13,6 +13,7 @@
       "contact": "Contact"
     },
     "about_me": {
+      "hero_headline": "Building production software while mastering the foundations.",
       "desc": {
         "p1": "I’m a Computer Engineering student and software engineer building real products alongside my degree. I prefer learning the theory while applying it to things that actually ship — because waiting to “finish learning” before building has never made much sense to me.",
         "p2": "My background is in frontend and SaaS development, and I’m currently expanding toward full-stack engineering while studying Python, AI, and agentic tooling.",

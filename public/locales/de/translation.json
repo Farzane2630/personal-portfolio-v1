@@ -13,6 +13,7 @@
       "contact": "Kontakt aufnehmen"
     },
     "about_me": {
+      "hero_headline": "Produktive Software entwickeln – während die Grundlagen wachsen.",
       "desc": {
         "p1": "Ich bin Informatik-Studentin und Softwareentwicklerin und baue parallel zu meinem Studium echte Produkte. Ich lerne Theorie am liebsten, indem ich sie direkt auf Dinge anwende, die auch tatsächlich in den Einsatz kommen – denn darauf zu warten, erst „fertig zu lernen“, bevor man etwas baut, hat für mich noch nie viel Sinn ergeben.",
         "p2": "Mein Hintergrund liegt in der Frontend- und SaaS-Entwicklung, und ich erweitere mein Profil derzeit in Richtung Full-Stack-Engineering, während ich mich intensiv mit Python, KI und agentenbasierten Werkzeugen (Agentic Tooling) beschäftige.",
