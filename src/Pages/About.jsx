@@ -1,4 +1,4 @@
-import { TbLanguage, TbRocket, TbMailForward, TbCode } from "react-icons/tb"
+import { TbLanguage, TbRocket, TbMailForward /*, TbCode */ } from "react-icons/tb"
 import { Suspense } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
@@ -64,6 +64,7 @@ function Index() {
         </div>
       </section>
 
+      {/* Temporarily commented out (StockPro cancelled for now)
       <section className="currently-working" aria-label={t("pages.about_me.currently_working.title")}>
         <div className="title-wrapper">
           <div className="icon-box">
@@ -96,6 +97,7 @@ function Index() {
           </p>
         </div>
       </section>
+      */}
 
       <section className="skill">
         <div className="title-wrapper">

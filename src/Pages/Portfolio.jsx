@@ -1,17 +1,21 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { TbExternalLink, TbSparkles, TbFileDescription, TbX } from "react-icons/tb";
 
 export default function Portfolio() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [selectedProject, setSelectedProject] = useState(null);
 
   const projects = t("pages.portfolio.projects", {
     returnObjects: true,
   });
 
+  // StockPro temporarily hidden (cancelled for now) — remove the .filter(...) line to restore
   const projectList = (projects && typeof projects === "object" && !Array.isArray(projects))
-    ? Object.values(projects)
+    ? Object.entries(projects)
+        .filter(([key]) => key !== "stockpro")
+        .map(([, project]) => project)
     : [];
 
   useEffect(() => {
@@ -36,6 +40,7 @@ export default function Portfolio() {
   const hasDetailEntry = (project) =>
     Boolean(
       project.clientType ||
+      project.projectScope ||
       project.overview ||
       project.role ||
       (Array.isArray(project.decisions) && project.decisions.length > 0) ||
@@ -104,33 +109,53 @@ export default function Portfolio() {
                     <h4 className="h4 project-card-title">{project.title}</h4>
                   </div>
 
-                  <figure className="project-figure">
-                    <div
-                      className={`project-img-wrapper ${project.isMockup ? "project-img-wrapper--mockup" : ""} ${showDetailBtn ? "project-img-wrapper--interactive" : ""}`}
-                      onClick={showDetailBtn ? () => setSelectedProject(project) : undefined}
-                      role={showDetailBtn ? "button" : undefined}
-                      tabIndex={showDetailBtn ? 0 : undefined}
-                      onKeyDown={showDetailBtn ? (e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          setSelectedProject(project);
-                        }
-                      } : undefined}
-                      aria-label={showDetailBtn ? `${project.title} — ${t("pages.portfolio.labels.view_details")}` : undefined}
-                    >
-                      <img
-                        src={project.image}
-                        alt={project.alt || project.title}
-                        className={`project-img ${project.isMockup ? "project-img--mockup" : ""}`}
-                        loading="lazy"
-                      />
-                    </div>
-                    {project.imageCaption && (
-                      <figcaption className="project-img-caption">
-                        {project.imageCaption}
-                      </figcaption>
-                    )}
-                  </figure>
+                  {(project.image || Array.isArray(project.pipelineSteps)) && (
+                    <figure className="project-figure">
+                      <div
+                        className={`project-img-wrapper ${(project.isMockup || project.preserveAspect) ? "project-img-wrapper--mockup" : ""} ${Array.isArray(project.pipelineSteps) && !project.image ? "project-img-wrapper--pipeline" : ""} ${showDetailBtn ? "project-img-wrapper--interactive" : ""}`}
+                        onClick={showDetailBtn ? () => setSelectedProject(project) : undefined}
+                        role={showDetailBtn ? "button" : undefined}
+                        tabIndex={showDetailBtn ? 0 : undefined}
+                        onKeyDown={showDetailBtn ? (e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setSelectedProject(project);
+                          }
+                        } : undefined}
+                        aria-label={showDetailBtn ? `${project.title} — ${t("pages.portfolio.labels.view_details")}` : undefined}
+                      >
+                        {project.image ? (
+                          <img
+                            src={project.image}
+                            alt={project.alt || project.title}
+                            className={`project-img ${(project.isMockup || project.preserveAspect) ? "project-img--mockup" : ""}`}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="project-pipeline-preview" aria-label={project.alt || project.title}>
+                            <div className="project-pipeline-badge">
+                              <TbSparkles className="badge-icon" />
+                              <span>{t("pages.portfolio.labels.pipeline_badge")}</span>
+                            </div>
+                            <div className="project-pipeline-steps">
+                              {project.pipelineSteps.map((item) => (
+                                <div key={item.step} className="project-pipeline-step">
+                                  <span className="pipeline-step-num">{item.step}</span>
+                                  <strong className="pipeline-step-title">{item.label}</strong>
+                                  <span className="pipeline-step-detail">{item.detail}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                      {project.imageCaption && (
+                        <figcaption className="project-img-caption">
+                          {project.imageCaption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  )}
 
                   <div className="project-details">
                     <p className="project-description">
@@ -192,7 +217,7 @@ export default function Portfolio() {
                       </a>
                     ) : (
                       <span className="project-status-note">
-                        {t("pages.portfolio.labels.not_deployed")}
+                        {project.statusNote || t("pages.portfolio.labels.not_deployed")}
                       </span>
                     )}
 
@@ -214,10 +239,11 @@ export default function Portfolio() {
         </section>
       </div>
 
-      {/* Project Detail Modal */}
-      {selectedProject && (
+      {/* Project Detail Modal (Portaled to document.body above navbar stacking context) */}
+      {selectedProject && createPortal(
         <div
-          className="project-modal-backdrop"
+          className={`project-modal-backdrop ${i18n.dir() === "rtl" ? "is-rtl" : "is-ltr"}`}
+          dir={i18n.dir()}
           onClick={() => setSelectedProject(null)}
           role="dialog"
           aria-modal="true"
@@ -238,6 +264,12 @@ export default function Portfolio() {
                     {selectedProject.clientType}
                   </p>
                 )}
+                {!selectedProject.clientType && selectedProject.projectScope && (
+                  <p className="project-modal-client">
+                    <strong>{t("pages.portfolio.labels.scope_label")}:</strong>{" "}
+                    {selectedProject.projectScope}
+                  </p>
+                )}
               </div>
 
               <button
@@ -250,20 +282,40 @@ export default function Portfolio() {
               </button>
             </div>
 
-            <figure className="project-modal-figure">
-              <div className="project-img-wrapper project-img-wrapper--mockup">
-                <img
-                  src={selectedProject.image}
-                  alt={selectedProject.alt || selectedProject.title}
-                  className="project-img project-img--mockup"
-                />
-              </div>
-              {selectedProject.imageCaption && (
-                <figcaption className="project-img-caption">
-                  {selectedProject.imageCaption}
-                </figcaption>
-              )}
-            </figure>
+            {(selectedProject.image || Array.isArray(selectedProject.pipelineSteps)) && (
+              <figure className="project-modal-figure">
+                <div className={`project-img-wrapper ${selectedProject.image ? "project-img-wrapper--mockup" : "project-img-wrapper--pipeline"}`}>
+                  {selectedProject.image ? (
+                    <img
+                      src={selectedProject.image}
+                      alt={selectedProject.alt || selectedProject.title}
+                      className="project-img project-img--mockup"
+                    />
+                  ) : (
+                    <div className="project-pipeline-preview" aria-label={selectedProject.alt || selectedProject.title}>
+                      <div className="project-pipeline-badge">
+                        <TbSparkles className="badge-icon" />
+                        <span>{t("pages.portfolio.labels.pipeline_badge")}</span>
+                      </div>
+                      <div className="project-pipeline-steps">
+                        {selectedProject.pipelineSteps.map((item) => (
+                          <div key={item.step} className="project-pipeline-step">
+                            <span className="pipeline-step-num">{item.step}</span>
+                            <strong className="pipeline-step-title">{item.label}</strong>
+                            <span className="pipeline-step-detail">{item.detail}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+                {selectedProject.imageCaption && (
+                  <figcaption className="project-img-caption">
+                    {selectedProject.imageCaption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
 
             <div className="project-modal-body">
               {selectedProject.overview && (
@@ -351,7 +403,8 @@ export default function Portfolio() {
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </article>
   );

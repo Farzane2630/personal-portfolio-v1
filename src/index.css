@@ -164,7 +164,7 @@ textarea {
   width: 100%;
   max-width: 1220px;
   margin: 16px auto 0;
-  padding: 0 16px calc(96px + env(safe-area-inset-bottom, 0px));
+  padding: 0 16px calc(116px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -220,6 +220,10 @@ article {
   article {
     padding: 36px 36px 40px;
     min-height: 100%;
+  }
+
+  article > header {
+    padding-inline-end: 410px;
   }
 }
 
@@ -1172,6 +1176,86 @@ article.active {
   height: auto;
 }
 
+.project-img-wrapper--pipeline {
+  height: auto;
+  background: linear-gradient(145deg, hsla(43, 96%, 64%, 0.06) 0%, hsla(240, 4%, 13%, 0.95) 100%);
+  border-color: var(--border-accent);
+  padding: 18px;
+}
+
+.project-pipeline-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.project-pipeline-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  background-color: hsla(43, 96%, 64%, 0.14);
+  color: var(--accent-gold);
+  font-size: var(--fs-tiny);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.project-pipeline-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .project-pipeline-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .project-pipeline-steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.project-pipeline-step {
+  background-color: hsla(240, 4%, 10%, 0.72);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color var(--transition-fast);
+}
+
+.project-card:hover .project-pipeline-step {
+  border-color: hsla(43, 96%, 64%, 0.28);
+}
+
+.pipeline-step-num {
+  font-size: var(--fs-tiny);
+  font-weight: var(--fw-bold);
+  color: var(--accent-gold);
+  letter-spacing: 0.06em;
+}
+
+.pipeline-step-title {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--white-1);
+  line-height: 1.35;
+}
+
+.pipeline-step-detail {
+  font-size: var(--fs-tiny);
+  color: var(--gray-400);
+  line-height: 1.45;
+}
+
 .project-img-wrapper--interactive {
   cursor: pointer;
 }
@@ -1326,18 +1410,18 @@ html[dir="rtl"] .project-link:hover,
   background: hsla(240, 8%, 4%, 0.78);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  z-index: 1200;
+  z-index: 2000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
   overflow-y: auto;
 }
 
 .project-modal {
   width: 100%;
   max-width: 780px;
-  max-height: 90vh;
+  max-height: calc(100dvh - 40px);
   overflow-y: auto;
   background: var(--bg-card);
   border: 1px solid var(--border-accent);

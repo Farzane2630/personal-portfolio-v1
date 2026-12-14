@@ -97,6 +97,18 @@
             "2": "Einrichtung von PostgreSQL 16 über Docker Compose (Host-Port 5433, Image via AWS ECR Public Mirror) sowie Implementierung eines /ready-Health-Endpunkts zur Prüfung der Datenbankverbindung.",
             "3": "Einrichtung versionierter Schema-Migrationen mit Alembic ab Tag eins und einer GitHub-Actions-CI-Pipeline mit PostgreSQL-Service-Container."
           }
+        },
+        "job_4": {
+          "position": "Product Builder & Full-Stack AI Automation Engineer",
+          "date": "2026 – Heute",
+          "details": "Multi-Tenant AI Job Hunter | Selbstgehostetes Produkt | Remote",
+          "desc": "Konzeption, Entwicklung und Betrieb eines automatisierten, mandantenfähigen Systems zur Jobsuche und Bewerbungsunterstützung – mit End-to-End-Verantwortung von der selbstgehosteten Linux-Infrastruktur und Datennormalisierung über KI-Scoring-Pipelines und Quotensteuerung bis hin zu Support-Workflows und der Auslieferung über Telegram, Google Sheets und Google Drive.",
+          "res": {
+            "1": "Architektur und Bereitstellung eines mandantenfähigen KI-Job-Matching-Produkts auf selbstgehosteter Infrastruktur (n8n hinter Cloudflare Tunnel unter Linux) mit automatischem Telegram-zu-Google-Form-Onboarding, E-Mail-Provisioning, Abo-Quotensteuerung und Fehler-Monitoring.",
+            "2": "Entwicklung einer kostenbewussten KI-Pipeline aus Schema-Normalisierung, Deduplizierung und deterministischer Eignungs-Vorfilterung vor der gebündelten (Chunked) Bewertung durch Google Gemini – zur Vermeidung unnötigen Token-Verbrauchs bei unpassenden Stellen.",
+            "3": "Aufbau interaktiver Telegram-Bot-Workflows für Echtzeit-Alerts, direkte Status-Synchronisation (Applied, Not Fit, Pending) mit Google Sheets sowie die Speicherung maßgeschneiderter Lebensläufe, Anschreiben und Leitfäden in isolierten Google-Drive-Ordnern.",
+            "4": "Implementierung eines integrierten Support-Ticketsystems, das Nutzeranfragen sofort an den Admin zur Beantwortung weiterleitet – mit Fokus auf schnellen Nutzwert und hohe Betriebszuverlässigkeit."
+          }
         }
       },
       "educ": {
@@ -141,11 +153,13 @@
         "close_details": "Schließen",
         "not_deployed": "In Entwicklung · Noch nicht bereitgestellt",
         "client_type_label": "Kundentyp",
+        "scope_label": "Projektumfang",
         "overview_label": "Überblick",
         "role_label": "Meine Rolle",
         "decisions_label": "Architektur & technische Entscheidungen",
         "challenges_label": "Herausforderungen & Lösungen",
-        "status_label": "Aktueller Status"
+        "status_label": "Aktueller Status",
+        "pipeline_badge": "12-Std.-Automatisierungspipeline · Mandantenfähig"
       },
       "selectedProjects": "Ausgewählte Projekte",
       "caseStudy": {
@@ -169,6 +183,62 @@
         "cta": "My Panel App öffnen"
       },
       "projects": {
+        "ai_job_hunter": {
+          "title": "Mandantenfähiger AI Job Hunter & Bewerbungsassistent",
+          "link": "",
+          "image": "/images/ai-job-hunter.jpg",
+          "preserveAspect": true,
+          "statusNote": "Selbstgehosteter Produktivbetrieb · 12-Std.-Pipeline",
+          "alt": "Vorschau der AI Job Hunter Automatisierungs-Pipeline und des Telegram-Bots",
+          "description": "Ein automatisiertes, mandantenfähiges System für Jobsuche und Bewerbungsmanagement: Jobsuchende starten im Telegram-Bot, füllen ein automatisch erstelltes Google Form samt Lebenslauf aus, erhalten ihren persönlichen Bot, Google-Drive-Ordner und Google-Sheets-Tracker per E-Mail, aktualisieren Bewerbungsstatus direkt in Telegram und nutzen ein integriertes Support-Ticketsystem.",
+          "projectScope": "Selbstgehostetes, mandantenfähiges KI-Automatisierungsprodukt (End-to-End konzipiert, entwickelt und betrieben).",
+          "overview": "Jobsuchende starten den AI Job Hunter Bot in Telegram, woraufhin automatisch ein individuelles Google Formular erstellt und zugesendet wird, in dem sie ihre Präferenzen angeben und ihren Lebenslauf anhängen. Nach erfolgreichem Absenden werden sie automatisch in die Abonnement-Tabelle aufgenommen und erhalten ihren persönlichen Job-Hunter-Bot sowie isolierte Google-Drive-Ordner und einen Google-Sheets-Tracker per E-Mail. Alle 12 Stunden erfasst und normalisiert die Pipeline Stellenanzeigen, dedupliziert und filtert sie deterministisch vor der gebündelten Google-Gemini-Bewertung, liefert maßgeschneiderte Bewerbungsunterlagen in Drive, synchronisiert Statusänderungen aus Telegram direkt mit Google Sheets und bietet ein Support-Ticketsystem mit direkter Admin-Antwort.",
+          "role": "Product Builder & Full-Stack AI Automation Engineer — Ich verantworte die selbstgehostete Linux-/n8n-Infrastruktur hinter Cloudflare Tunnel, das automatisierte Telegram-zu-Google-Form-Onboarding samt E-Mail-Bereitstellung, Abonnement- und Quotenverwaltung, token-optimierte Gemini-Pipelines, Telegram-zu-Sheets-Synchronisation und das Support-Ticket-System.",
+          "features": [
+            "Automatisiertes Telegram-Onboarding: Beim Bot-Start wird automatisch ein passendes Google Formular inkl. Lebenslauf-Upload erstellt und versendet",
+            "Vollautomatische Bereitstellung: Nach Formularabsendung erfolgt der Eintrag in die Abo-Tabelle sowie der E-Mail-Versand von persönlichem Bot-Zugang, Google Drive und Google Sheets",
+            "12-stündiger Abruf aus mehreren Quellen mit Schema-Normalisierung, Deduplizierung und deterministischer Vorfilterung vor KI-Aufrufen",
+            "Gebündeltes Google-Gemini-Scoring mit bedingter Generierung angepasster Lebensläufe, Anschreiben und Bewerbungsleitfäden in Drive",
+            "Interaktive Status-Buttons direkt in Telegram (Applied, Not Fit, Pending) mit automatischer Echtzeit-Aktualisierung in Google Sheets",
+            "Integriertes Support-Ticketsystem für direkte Nutzeranfragen mit sofortiger Admin-Benachrichtigung und Antwortfunktion sowie automatisiertem Fehler-Monitoring"
+          ],
+          "decisions": [
+            {
+              "title": "Deterministische Vorfilterung vor dem KI-Scoring",
+              "detail": "Statt Rohdaten ungefiltert an ein Sprachmodell zu senden, werden Stellenanzeigen zunächst dedupliziert und gegen harte Eignungsregeln sowie Nutzerpräferenzen geprüft – das reduziert Token-Verbrauch und Latenz vor dem gebündelten Gemini-Scoring erheblich."
+            },
+            {
+              "title": "Vollautomatische Mandanten-Bereitstellung & Quotensteuerung",
+              "detail": "Ausgehend von einem Telegram-Befehl erstellt das System das Onboarding-Formular, registriert den Abonnenten, richtet isolierte Google-Drive- und Google-Sheets-Bereiche per E-Mail ein und steuert LLM-Aufrufe über Abo-Quoten."
+            },
+            {
+              "title": "Bidirektionale Telegram-Sheets-Synchronisation & Live-Support",
+              "detail": "Inline-Buttons in Telegram erlauben es Nutzern, Bewerbungsstatus direkt im Chat zu aktualisieren und automatisch in Google Sheets zu speichern; gleichzeitig leitet ein Support-Ticket-Workflow Anfragen unmittelbar an den Admin weiter."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Kontrolle der LLM-Token-Kosten bei großen Stellen-Feeds",
+              "detail": "Die direkte Übergabe ungefilterter Feeds an Gemini würde unnötig Tokens für Duplikate und unpassende Stellen verbrauchen; frühe Normalisierung, Deduplizierung und gebündelte Verarbeitung halten die Kosten kalkulierbar."
+            },
+            {
+              "title": "Sichere Mandantentrennung & automatisches Provisioning",
+              "detail": "Geteilte Workflows bergen das Risiko von Zustandsvermischung oder Quotenüberschreitungen; eine saubere Kontextauflösung pro Nutzer, automatische Drive-/Sheets-Einrichtung nach Formularabsendung und vorgeschaltete Quotenprüfungen lösen dies zuverlässig."
+            }
+          ],
+          "status": "Aktives, selbstgehostetes Multi-Tenant-System mit automatischem Onboarding, 12-Stunden-Discovery- und Gemini-Scoring-Zyklen, Live-Status-Sync zwischen Telegram und Sheets sowie Admin-Ticketsystem.",
+          "tech": [
+            "n8n (Self-Hosted)",
+            "Google Gemini API",
+            "Cloudflare Tunnel",
+            "Google Sheets & Drive API",
+            "Google Forms & E-Mail-Automatisierung",
+            "Telegram Bot API",
+            "Multi-Tenant-Architektur",
+            "Token-Optimierung",
+            "Support-Tickets & Error-Alerting"
+          ]
+        },
         "stockpro": {
           "title": "StockPro — Bestands- & Lagerverwaltungssystem",
           "link": "",

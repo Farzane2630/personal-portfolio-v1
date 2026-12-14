@@ -97,6 +97,18 @@
             "2": "Configured PostgreSQL 16 via Docker Compose (mapped to host port 5433 and pulled via the AWS ECR Public mirror) and implemented a /ready endpoint verifying live database connectivity.",
             "3": "Set up versioned schema migrations with Alembic from day one and a GitHub Actions CI pipeline running tests against a PostgreSQL service container."
           }
+        },
+        "job_4": {
+          "position": "Product Builder & Full-Stack AI Automation Engineer",
+          "date": "2026 – Present",
+          "details": "Multi-Tenant AI Job Hunter | Self-Hosted Product | Remote",
+          "desc": "Designed, built, and operate an automated multi-tenant job discovery and application-tailoring system end-to-end—owning everything from self-hosted Linux infrastructure and schema normalization to AI scoring pipelines, subscription quota gating, user support workflows, and multi-channel delivery.",
+          "res": {
+            "1": "Architected and deployed a multi-tenant AI job-matching product on self-hosted infrastructure (n8n behind Cloudflare Tunnel on Linux) with automated Telegram-to-Google-Form onboarding, subscriber provisioning via email, quota gating, and error monitoring.",
+            "2": "Engineered a cost-aware AI pipeline combining multi-source schema normalization, deduplication, and deterministic eligibility pre-filtering prior to chunked Google Gemini evaluation—eliminating wasted token spend on irrelevant postings.",
+            "3": "Built interactive Telegram Bot workflows that deliver real-time match alerts, sync user status updates (Applied, Not Fit, Pending) directly to Google Sheets, and save tailored resumes, cover letters, and apply guides in isolated Google Drive folders.",
+            "4": "Implemented an integrated support ticketing system routing user questions straight to the admin for immediate response, prioritizing fast user value and operational reliability."
+          }
         }
       },
       "educ": {
@@ -141,11 +153,13 @@
         "close_details": "Close",
         "not_deployed": "In Progress · Not Deployed Yet",
         "client_type_label": "Client Type",
+        "scope_label": "Project Scope",
         "overview_label": "Overview",
         "role_label": "My Role",
         "decisions_label": "Architecture & Technical Decisions",
         "challenges_label": "Challenges & Solutions",
-        "status_label": "Current Status"
+        "status_label": "Current Status",
+        "pipeline_badge": "12h Automated Pipeline · Multi-Tenant"
       },
       "caseStudy": {
         "eyebrow": "Featured Case Study",
@@ -169,6 +183,62 @@
       },
       "selectedProjects": "Selected Projects",
       "projects": {
+        "ai_job_hunter": {
+          "title": "Multi-Tenant AI Job Hunter & Application Assistant",
+          "link": "",
+          "image": "/images/ai-job-hunter.jpg",
+          "preserveAspect": true,
+          "statusNote": "Self-Hosted Production · 12h Automated Pipeline",
+          "alt": "AI Job Hunter automated pipeline and Telegram bot showcase",
+          "description": "An automated, multi-tenant job discovery and application system: job-seekers start in Telegram, onboard via an auto-generated Google Form with their resume, receive their personal bot, Google Drive workspace, and Google Sheets tracker via email, update job statuses directly from Telegram, and access live ticket-based support.",
+          "projectScope": "Self-hosted multi-tenant AI automation product (designed, built, and operated end-to-end).",
+          "overview": "Job-seekers start the AI Job Hunter bot in Telegram, which automatically creates and sends them a personalized Google Form to enter their preferences and attach their resume. Once submitted, they are added to the subscriptions table and automatically receive their personal job hunter bot setup along with isolated Google Drive folders and a Google Sheets tracker via email. Every 12 hours, the pipeline ingests and normalizes multi-source listings, deduplicates and deterministically pre-filters postings before chunked Google Gemini scoring, delivers tailored resumes, cover letters, and apply guides to Drive, lets users update posting statuses directly in Telegram with live Sheet sync, and provides built-in support ticketing so admins receive and answer user tickets immediately.",
+          "role": "Product builder and full-stack automation engineer — I own the self-hosted Linux/n8n infrastructure behind Cloudflare Tunnel, automated Telegram-to-Google-Form onboarding and email provisioning, subscriber table and quota management, token-optimized Gemini scoring pipelines, Telegram-to-Sheets status sync, and the live admin support ticket workflow.",
+          "features": [
+            "Automated Telegram onboarding: starting the bot generates and sends a tailored Google Form with resume upload",
+            "Zero-touch provisioning: submitting the form registers the user in the subscriptions table and emails their personal bot access, Google Drive folders, and Google Sheets tracker",
+            "12-hour multi-source job ingestion, schema normalization, deduplication, and deterministic eligibility pre-filtering before AI calls",
+            "Chunked Google Gemini match scoring with conditional generation of tailored resumes, cover letters, and apply guides in per-user Drive",
+            "Interactive Telegram status actions (Applied, Not Fit, Pending) that automatically sync back to Google Sheets in real time",
+            "Built-in support ticketing: users submit support requests directly and the admin receives and answers tickets immediately, plus automated error alerting"
+          ],
+          "decisions": [
+            {
+              "title": "Deterministic pre-filtering before AI scoring",
+              "detail": "Instead of passing raw feeds directly to an LLM, postings are deduplicated and filtered against hard eligibility rules, location/role constraints, and user preferences first—cutting token usage and latency before chunked Google Gemini evaluation."
+            },
+            {
+              "title": "End-to-end self-serve tenant provisioning & quota gating",
+              "detail": "Starting from a single Telegram command, the system creates the onboarding form, registers the subscriber, provisions isolated Google Drive and Google Sheets workspaces via email, and gates expensive LLM steps by subscription quota."
+            },
+            {
+              "title": "Two-way Telegram-to-Sheets sync & instant admin ticketing",
+              "detail": "Inline Telegram buttons let job-seekers update posting statuses directly inside chat while keeping their Google Sheet synchronized, and an integrated support ticket flow routes user questions straight to the admin for immediate response."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Controlling LLM token spend across multi-source feeds",
+              "detail": "Sending high-volume job feeds directly to Gemini would waste tokens on duplicates and ineligible roles; normalizing schemas early, deduplicating, and batching surviving candidates into controlled chunks keeps evaluation predictable and cost-aware."
+            },
+            {
+              "title": "Safe multi-tenant execution & automated provisioning",
+              "detail": "Shared workflows can easily leak state or over-consume quotas; I structured per-tenant context resolution, automated Drive/Sheets provisioning upon form submission, and upfront quota validation before running AI generation."
+            }
+          ],
+          "status": "Active self-hosted multi-tenant system running automated onboarding, 12-hour discovery and Gemini scoring cycles, live Telegram-to-Sheets status updates, and real-time admin support ticketing.",
+          "tech": [
+            "n8n (Self-Hosted)",
+            "Google Gemini API",
+            "Cloudflare Tunnel",
+            "Google Sheets & Drive API",
+            "Google Forms & Email Automation",
+            "Telegram Bot API",
+            "Multi-Tenant Architecture",
+            "Token Optimization",
+            "Support Ticketing & Error Alerting"
+          ]
+        },
         "stockpro": {
           "title": "StockPro — Inventory & Warehouse Management System",
           "link": "",
