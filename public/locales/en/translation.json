@@ -333,6 +333,7 @@
           "title": "TravelHub — Full-Stack Travel Blog Platform",
           "link": "https://travel-hub-blog.vercel.app/",
           "image": "/images/travelhub.jpg",
+          "preserveAspect": true,
           "alt": "TravelHub",
           "description": "A full-stack travel blogging and community platform built with Angular and Node.js.",
           "features": [
