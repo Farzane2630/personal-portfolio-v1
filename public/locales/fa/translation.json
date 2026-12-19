@@ -331,7 +331,7 @@
         },
         "travelhub": {
           "title": "TravelHub — پلتفرم وبلاگ گردشگری با معماری فول‌استک",
-          "link": "https://travelhub-liart.vercel.app/",
+          "link": "https://travel-hub-blog.vercel.app/",
           "image": "/images/travelhub.jpg",
           "alt": "ترول‌هاب",
           "description": "یک بستر کامل ثبت تجربیات سفر و مقالات گردشگری که با Angular در سمت کلاینت و Node.js در سمت سرور پیاده‌سازی شده است.",
